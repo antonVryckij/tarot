@@ -343,6 +343,15 @@ import { plans, quiz } from '../../data/content';
     color: var(--color-rose);
   }
 
+  @media (min-width: 48em) and (max-width: 63.99em) {
+    .plan__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3) var(--space-8);
+      align-content: start;
+    }
+  }
+
   @media (min-width: 64em) {
     .quiz {
       padding: var(--space-8) var(--space-8);

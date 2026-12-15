@@ -23,9 +23,12 @@ import { exampleCard } from '../../data/content';
       </div>
     </div>
 
-    <div class="example__text">
+    <header class="example__head">
       <p class="overline">{exampleCard.overline}</p>
       <h2 id="example-title" class="example__title accent">{exampleCard.name}</h2>
+    </header>
+
+    <div class="example__text">
       <p class="lead">{exampleCard.intro}</p>
       <div class="example__rule"></div>
       <dl class="layers">
@@ -48,11 +51,30 @@ import { exampleCard } from '../../data/content';
     background: radial-gradient(ellipse 80% 25% at 50% 15%, rgb(var(--color-orchid) / 0.32), transparent 70%);
   }
 
+  /* Мобільний порядок: заголовок → карта → текст. Від 48em: карта зліва, заголовок і текст справа */
   .example {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--stack-lg);
-    align-items: center;
+    grid-template-areas:
+      'head'
+      'fan'
+      'text';
+    row-gap: var(--stack-md);
+  }
+
+  .example__head {
+    grid-area: head;
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-sm);
+  }
+
+  .fan {
+    grid-area: fan;
+  }
+
+  .example__text {
+    grid-area: text;
   }
 
   /* ── Fan ── */
@@ -181,7 +203,18 @@ import { exampleCard } from '../../data/content';
   @media (min-width: 48em) {
     .example {
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas:
+        'fan .'
+        'fan head'
+        'fan text'
+        'fan .';
       column-gap: var(--columns-gap);
+      row-gap: var(--stack-md);
+    }
+
+    .fan {
+      align-self: center;
     }
   }
 
@@ -198,7 +231,6 @@ import { exampleCard } from '../../data/content';
 
     .example {
       grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
-      column-gap: var(--columns-gap);
     }
 
     .fan {
