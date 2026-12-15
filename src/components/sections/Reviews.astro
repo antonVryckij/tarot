@@ -1,11 +1,6 @@
 ---
-import Icon from '../ui/Icon.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { audioReviews, screenshotReviews } from '../../data/content';
-
-const BARS = 28;
-const waveform = (k: number) =>
-  Array.from({ length: BARS }, (_, j) => 6 + Math.round(22 * Math.abs(Math.sin((j + 1) * (k + 2) * 0.77) * Math.cos(j * 0.31 + k))));
+import { testimonials } from '../../data/content';
 ---
 
 <section id="reviews" class="section" aria-labelledby="reviews-title">
@@ -13,223 +8,116 @@ const waveform = (k: number) =>
     <SectionHeading overline="Зворотний зв’язок" id="reviews-title">
       Відгуки про мою роботу <Fragment slot="accent">в наставництві та кураторстві</Fragment>
     </SectionHeading>
+  </div>
 
-    <div class="group">
-      <h3 class="group__title">Аудіовідгуки</h3>
-      <ul class="audio-list" role="list">
-        {
-          audioReviews.map((r, k) => (
-            <li class="audio" data-audio data-src={r.src || undefined}>
-              <button type="button" class="audio__btn" aria-pressed="false" aria-label={`Слухати аудіовідгук ${k + 1}`}>
-                <Icon name="play" size={20} class="audio__play" />
-                <Icon name="pause" size={20} class="audio__pause" />
-              </button>
-              <div class="audio__body">
-                <div class="audio__meta">
-                  <p class="audio__name">Аудіовідгук · {r.name}</p>
-                  <p class="audio__time">{r.duration}</p>
-                </div>
-                <div class="audio__wave" aria-hidden="true">
-                  {waveform(k).map((h) => (
-                    <span style={`--h:${h}px`} />
-                  ))}
-                </div>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-
-    <div class="group">
-      <h3 class="group__title">Скріни відгуків</h3>
-      <ul class="shots" role="list">
-        {screenshotReviews.map((label) => <li class="shot">{label}</li>)}
-      </ul>
-    </div>
+  <!-- Мобільний: горизонтальний свайп зі «підглядом» наступної картки. Від 48em: колонки -->
+  <div class="reviews-wrap">
+    <ul class="reviews" role="list" aria-label="Відгуки учнів" tabindex="0">
+      {
+        testimonials.map((t) => (
+          <li class="review">
+            <figure>
+              <span class="review__mark" aria-hidden="true">
+                “
+              </span>
+              <blockquote lang={t.lang}>
+                {t.text.map((para) => (
+                  <p>{para}</p>
+                ))}
+              </blockquote>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
-<script>
-  // Аудіо-плеєр: грає лише один відгук одночасно. Якщо файлу ще немає (src порожній) — лише візуальний стан.
-  const items = [...document.querySelectorAll<HTMLElement>('[data-audio]')];
-  let current: { el: HTMLElement; audio?: HTMLAudioElement } | null = null;
-
-  const setState = (el: HTMLElement, playing: boolean) => {
-    const btn = el.querySelector('button')!;
-    const n = items.indexOf(el) + 1;
-    el.classList.toggle('is-playing', playing);
-    btn.setAttribute('aria-pressed', String(playing));
-    btn.setAttribute('aria-label', `${playing ? 'Пауза, аудіовідгук' : 'Слухати аудіовідгук'} ${n}`);
-  };
-
-  items.forEach((el) => {
-    const src = el.dataset.src;
-    const audio = src ? new Audio(src) : undefined;
-    audio?.addEventListener('ended', () => setState(el, false));
-
-    el.querySelector('button')!.addEventListener('click', () => {
-      const playing = el.classList.contains('is-playing');
-      if (current && current.el !== el) {
-        current.audio?.pause();
-        setState(current.el, false);
-      }
-      if (playing) {
-        audio?.pause();
-        setState(el, false);
-        current = null;
-      } else {
-        void audio?.play();
-        setState(el, true);
-        current = { el, audio };
-      }
-    });
-  });
-</script>
-
 <style>
-  .group {
+  .reviews-wrap {
+    width: 100%;
+    max-width: calc(var(--container) + 2 * var(--gutter));
+    margin-inline: auto;
+  }
+
+  /* ── Mobile: scroll-snap carousel ── */
+  .reviews {
     display: flex;
-    flex-direction: column;
-    gap: var(--stack-sm);
-  }
-
-  .group + .group {
-    margin-top: var(--stack-lg);
-  }
-
-  .group__title {
-    font-size: var(--fs-h3-lg);
-  }
-
-  .audio-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    align-items: flex-start;
     gap: var(--grid-gap);
     margin: 0;
+    padding: 0 var(--gutter) var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
 
-  .audio {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-    padding: var(--space-4);
-    background: var(--color-plum-800);
-    border: 1px solid rgb(255 255 255 / 0.07);
-    border-radius: var(--radius-md);
-  }
-
-  .audio__btn {
-    flex: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 3.25rem;
-    height: 3.25rem;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: var(--color-gold);
-    color: var(--color-ink);
-  }
-
-  .audio__btn:focus-visible {
-    border-radius: 50%;
-  }
-
-  .audio :global(.audio__pause),
-  .audio.is-playing :global(.audio__play) {
+  .reviews::-webkit-scrollbar {
     display: none;
   }
 
-  .audio.is-playing :global(.audio__pause) {
-    display: block;
+  .reviews:focus-visible {
+    border-radius: var(--radius-md);
   }
 
-  .audio__body {
-    flex: 1;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+  .review {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+    padding: var(--card-pad);
+    background: var(--color-plum-800);
+    border: 1px solid var(--line-gold-soft);
+    border-radius: var(--radius-lg);
   }
 
-  .audio__meta {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
-  .audio__name {
-    font-size: var(--fs-small);
-    font-weight: 600;
-  }
-
-  .audio__time {
-    font-size: 0.8125rem;
-    color: var(--color-text-subtle);
-  }
-
-  .audio__wave {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    height: 1.875rem;
-  }
-
-  .audio__wave span {
-    flex: 1;
-    min-width: 2px;
-    height: var(--h);
-    border-radius: 2px;
-    background: var(--line-ghost);
-    transition: background-color var(--dur-base) ease;
-  }
-
-  /* Під час відтворення частина хвилі підсвічується золотим (як у прототипі) */
-  .audio.is-playing .audio__wave span:nth-child(-n + 12) {
-    background: var(--color-gold);
-  }
-
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--grid-gap);
+  .review figure {
     margin: 0;
   }
 
-  .shot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    aspect-ratio: 9 / 16;
-    padding: var(--space-3);
-    background: var(--color-plum-700);
-    border: 1px dashed rgb(255 255 255 / 0.2);
-    border-radius: var(--radius-md);
-    color: var(--color-text-subtle);
-    font-size: 0.875rem;
-    text-align: center;
+  .review__mark {
+    display: block;
+    height: 0.5em;
+    font-family: var(--font-display);
+    font-size: 4.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-gold);
   }
 
-  @media (min-width: 40em) {
-    .shots {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+  blockquote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: var(--space-4) 0 0;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--color-text-strong);
+  }
+
+  /* ── Tablet / desktop: masonry-колонки ── */
+  @media (min-width: 48em) {
+    .reviews-wrap {
+      padding-inline: var(--gutter);
     }
 
-    .audio {
-      padding: var(--space-5) var(--space-6);
+    .reviews {
+      display: block;
+      columns: 2;
+      column-gap: var(--grid-gap);
+      padding: 0;
+      overflow: visible;
+    }
+
+    .review {
+      break-inside: avoid;
+      margin-bottom: var(--grid-gap);
     }
   }
 
   @media (min-width: 64em) {
-    .audio-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .shot {
-      font-size: var(--fs-small);
-      border-radius: 1.375rem;
+    .reviews {
+      columns: 3;
     }
   }
 </style>
