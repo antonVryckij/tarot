@@ -13,7 +13,8 @@ export type Name =
   | 'globe'
   | 'heart'
   | 'chat'
-  | 'gift';
+  | 'gift'
+  | 'award';
 
 interface Props {
   name: Name;
@@ -22,7 +23,7 @@ interface Props {
 }
 
 const { name, size = 20, class: className } = Astro.props;
-const stroke = ['logo', 'cards', 'globe', 'heart', 'chat', 'gift'].includes(name) ? 1.6 : 2.2;
+const stroke = ['logo', 'cards', 'globe', 'heart', 'chat', 'gift', 'award'].includes(name) ? 1.6 : 2.2;
 ---
 
 <svg
@@ -75,6 +76,12 @@ const stroke = ['logo', 'cards', 'globe', 'heart', 'chat', 'gift'].includes(name
     </>
   )}
   {name === 'heart' && <path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" />}
+  {name === 'award' && (
+    <>
+      <circle cx="12" cy="9" r="6" />
+      <path d="M8.5 13.9L7 21l5-2.8 5 2.8-1.5-7.1" />
+    </>
+  )}
   {name === 'gift' && (
     <>
       <rect x="3" y="8" width="18" height="4" rx="1" />
