@@ -456,21 +456,6 @@ import { plans, planBonus, planCertificate, quiz } from '../../data/content';
     border: 1px dashed rgb(var(--color-gold-rgb) / 0.45);
   }
 
-  @media (min-width: 48em) and (max-width: 63.99em) {
-    .plan__list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-3) var(--space-8);
-      align-content: start;
-    }
-
-    .plan__perks {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-      align-items: start;
-    }
-  }
-
   @media (min-width: 64em) {
     .quiz {
       padding: var(--space-8) var(--space-8);
