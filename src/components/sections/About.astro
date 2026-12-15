@@ -1,0 +1,136 @@
+---
+import { Picture } from 'astro:assets';
+import SectionHeading from '../ui/SectionHeading.astro';
+import StatList from '../ui/StatList.astro';
+import aboutImg from '../../assets/img/about-larysa.jpg';
+import { stats } from '../../data/content';
+---
+
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container about">
+    <SectionHeading overline="Про автора" id="about-title" class="about__head">
+      Давайте <Fragment slot="accent">знайомитися</Fragment>
+    </SectionHeading>
+
+    <div class="about__media">
+      <Picture
+        src={aboutImg}
+        alt="Лариса Вруцька на церемонії Esoteric Awards Ukraine"
+        formats={['avif', 'webp']}
+        widths={[400, 640, 920]}
+        sizes="(min-width: 64em) 460px, (min-width: 48em) 40vw, calc(100vw - 2.5rem)"
+      />
+    </div>
+
+    <div class="about__body">
+      <div class="stack">
+        <p class="about__first">
+          Мене звати Лариса Вруцька. Я таролог і наставник: уже п’ять років працюю з Таро і за цей час зробила
+          понад 6000 розкладів.
+        </p>
+        <p class="text-muted">
+          Два роки я була куратором у Школі Таро Світлани Титаренко і супроводжувала студентів у навчанні. Там я
+          добре побачила, що найскладніше — не вивчити значення карт, а скласти з них живу й точну відповідь.
+        </p>
+        <p class="text-muted">
+          Понад рік я індивідуально працюю з тарологами і допомагаю їм покращувати практичні навички в читанні
+          розкладів. У цей курс я вклала все, що знаю про Таро Манара, — щоб ви могли одразу застосовувати це в
+          роботі з клієнтами.
+        </p>
+      </div>
+      <StatList items={stats.author} layout="grid" class="about__stats" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'media'
+      'body';
+  }
+
+  .about :global(.about__head) {
+    grid-area: head;
+  }
+
+  .about__media {
+    grid-area: media;
+    margin-bottom: var(--stack-md);
+  }
+
+  .about__media :global(img) {
+    width: 100%;
+    aspect-ratio: 5 / 6;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: var(--radius-xl);
+  }
+
+  .about__body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-lg);
+  }
+
+  .about__body .stack {
+    max-width: 38rem;
+  }
+
+  .about__first {
+    font-size: var(--fs-lead);
+    line-height: 1.6;
+  }
+
+  .about__body .text-muted {
+    line-height: var(--lh-relaxed);
+  }
+
+  @media (min-width: 48em) {
+    .about {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'media head'
+        'media body'
+        'media .';
+      column-gap: var(--columns-gap);
+    }
+
+    .about__media {
+      margin: 0;
+      align-self: start;
+    }
+
+    .about__media :global(img) {
+      aspect-ratio: 3 / 4;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .about {
+      grid-template-columns: minmax(0, 28.75rem) minmax(0, 1fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas:
+        'media .'
+        'media head'
+        'media body'
+        'media .';
+      column-gap: var(--space-16);
+    }
+
+    .about__media {
+      margin: 0;
+      align-self: center;
+    }
+
+    .about__media :global(img) {
+      aspect-ratio: auto;
+      height: 40rem;
+    }
+  }
+</style>

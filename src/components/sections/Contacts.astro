@@ -1,0 +1,79 @@
+---
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { site } from '../../data/content';
+
+const year = new Date().getFullYear();
+---
+
+<section id="contacts" class="section contacts-section" aria-labelledby="contacts-title">
+  <div class="container contacts">
+    <SectionHeading id="contacts-title" align="center">
+      Готові почати? <Fragment slot="accent">Напишіть мені</Fragment>
+    </SectionHeading>
+    <p class="contacts__text text-muted">
+      Відповім на запитання, допоможу обрати тариф і розповім про найближчий старт групи.
+    </p>
+    <div class="contacts__ctas">
+      <Button href={site.instagram} size="lg" iconStart="instagram" block="mobile" external>Instagram</Button>
+      <Button href={site.telegram} size="lg" variant="ghost" iconStart="telegram" block="mobile" external>
+        Telegram
+      </Button>
+    </div>
+  </div>
+
+  <footer class="container footer">
+    <p>© {year} {site.author}. Навчальний курс «Таро Манара»</p>
+  </footer>
+</section>
+
+<style>
+  .contacts-section {
+    padding-bottom: var(--space-8);
+    background: radial-gradient(ellipse 100% 60% at 50% 100%, rgb(var(--color-orchid) / 0.5), transparent 75%);
+  }
+
+  .contacts {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contacts :global(.section-head) {
+    margin-bottom: var(--stack-md);
+  }
+
+  .contacts__text {
+    max-width: 35rem;
+    font-size: var(--fs-body-lg);
+  }
+
+  .contacts__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-4);
+    width: 100%;
+    margin-top: var(--stack-lg);
+  }
+
+  .footer {
+    margin-top: var(--space-16);
+  }
+
+  .footer p {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--line-hairline);
+    font-size: var(--fs-caption);
+    color: var(--color-text-faint);
+    text-align: center;
+  }
+
+  @media (min-width: 64em) {
+    .contacts-section {
+      padding-bottom: var(--space-16);
+      background: radial-gradient(ellipse 70% 70% at 50% 100%, rgb(var(--color-orchid) / 0.45), transparent 70%);
+    }
+  }
+</style>

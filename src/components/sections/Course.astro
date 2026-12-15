@@ -1,0 +1,180 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { features } from '../../data/content';
+---
+
+<section id="course" class="section" aria-labelledby="course-title">
+  <div class="container course">
+    <div class="course__text">
+      <SectionHeading overline="Про навчання" id="course-title">
+        Колода, яка говорить <Fragment slot="accent">про те, про що мовчать</Fragment>
+      </SectionHeading>
+      <div class="stack">
+        <p class="lead">
+          Таро Манара — про людину без фільтрів: її почуття, бажання і приховані мотиви. На курсі ви навчитеся
+          читати ці карти так, щоб розклад відповідав на справжнє питання клієнта, а не лише на те, яке він
+          наважився поставити вголос.
+        </p>
+        <p class="text-muted">
+          Підходить і новачкам, і тарологам, які вже працюють з Райдером Уейтом і хочуть додати своїм розкладам
+          глибини.
+        </p>
+      </div>
+      <div class="course__formats">
+        <p class="course__formats-title">3 формати навчання</p>
+        <p class="text-subtle">від 5 500 грн · від самостійного до 7 тижнів з наставником</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <ul class="features" role="list">
+        {
+          features.map((f) => (
+            <li class="feature">
+              <span class="feature__icon">
+                <Icon name={f.icon} size={20} />
+              </span>
+              <div class="feature__text">
+                <h3>{f.title}</h3>
+                <p class="text-muted">{f.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="panel__footer">
+        <Button href="#prices" iconEnd="arrow" block="always">Дивитися тарифи</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .course {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--stack-lg);
+    align-items: start;
+  }
+
+  .course__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .course__text .stack {
+    max-width: var(--measure);
+  }
+
+  .course__text .lead {
+    line-height: var(--lh-relaxed);
+  }
+
+  .course__text .text-muted {
+    line-height: var(--lh-relaxed);
+  }
+
+  .course__formats {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: var(--stack-md);
+    padding-top: var(--stack-md);
+    border-top: 1px solid var(--line-gold-soft);
+  }
+
+  .course__formats-title {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3-lg);
+    font-weight: 600;
+    line-height: 1.1;
+  }
+
+  .course__formats .text-subtle {
+    font-size: var(--fs-small);
+  }
+
+  .panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-md);
+    padding: var(--card-pad);
+    background: rgb(42 31 49 / 0.6);
+    border: 1px solid var(--line-gold-soft);
+    border-radius: var(--radius-xl);
+  }
+
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-md);
+    margin: 0;
+  }
+
+  .feature {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+  }
+
+  .feature__icon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    border: 1px solid rgb(var(--color-gold-rgb) / 0.45);
+    background: rgb(var(--color-gold-rgb) / 0.08);
+    color: var(--color-gold);
+  }
+
+  .feature__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .feature__text p {
+    font-size: var(--fs-small);
+    line-height: 1.55;
+  }
+
+  .panel__footer {
+    padding-top: var(--stack-md);
+    border-top: 1px solid var(--line-gold-soft);
+  }
+
+  @media (min-width: 64em) {
+    .course {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: var(--columns-gap);
+    }
+
+    .course .feature__icon {
+      width: 2.875rem;
+      height: 2.875rem;
+    }
+
+    .feature {
+      gap: var(--space-5);
+    }
+
+    .feature__text p {
+      font-size: 1rem;
+    }
+
+    .panel {
+      padding: var(--space-10);
+      gap: var(--space-7);
+    }
+
+    .features {
+      gap: var(--space-7);
+    }
+  }
+</style>

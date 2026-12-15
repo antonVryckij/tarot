@@ -1,0 +1,104 @@
+---
+// Блок цифр. row — в один рядок (hero), grid — 2×2 (про автора).
+interface Props {
+  items: { value: string; label: string }[];
+  layout?: 'row' | 'grid';
+  class?: string;
+}
+
+const { items, layout = 'row', class: className } = Astro.props;
+---
+
+<dl class:list={['stats', `stats--${layout}`, className]}>
+  {
+    items.map((s) => (
+      <div class="stat">
+        <dt class="stat__label">{s.label}</dt>
+        <dd class="stat__value">{s.value}</dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  .stats {
+    display: grid;
+    margin: 0;
+    padding-top: var(--stack-md);
+    border-top: 1px solid var(--line-gold);
+  }
+
+  .stats--row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 32.5rem;
+  }
+
+  .stats--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--space-7);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse; /* значення візуально над підписом, а dt/dd лишаються в правильному порядку */
+    justify-content: flex-end;
+    gap: var(--space-2);
+    min-width: 0;
+    padding-inline: var(--stack-sm) 0;
+  }
+
+  .stats--row .stat:not(:first-child),
+  .stats--grid .stat:nth-child(even) {
+    border-left: 1px solid var(--line-gold);
+  }
+
+  .stats--row .stat:first-child,
+  .stats--grid .stat:nth-child(odd) {
+    padding-left: 0;
+  }
+
+  .stats--row .stat {
+    padding-inline-end: var(--space-2);
+  }
+
+  .stats--grid .stat:nth-child(odd) {
+    padding-inline-end: var(--stack-md);
+  }
+
+  .stat__value {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-stat);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-gold);
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+  }
+
+  .stat__label {
+    font-size: var(--fs-caption);
+    line-height: 1.45;
+    color: var(--color-text-subtle);
+  }
+
+  .stats--row .stat__label {
+    font-size: 0.6875rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 40em) {
+    .stats--row .stat__label {
+      font-size: 0.8125rem;
+    }
+
+    .stats--row .stat:not(:first-child) {
+      padding-left: var(--space-7);
+    }
+
+    .stats--grid .stat:nth-child(even) {
+      padding-left: var(--space-7);
+    }
+  }
+</style>

@@ -1,0 +1,391 @@
+---
+import Icon from '../ui/Icon.astro';
+import Button from '../ui/Button.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import { plans, quiz } from '../../data/content';
+---
+
+<section id="prices" class="section prices-section" aria-labelledby="prices-title">
+  <div class="container">
+    <SectionHeading overline="Оберіть формат" id="prices-title">
+      Тарифи <Fragment slot="accent">на навчання</Fragment>
+    </SectionHeading>
+
+    <!-- Підбір тарифу: два питання → рекомендація -->
+    <div class="quiz" data-quiz>
+      <p class="quiz__title">
+        Не знаєте, який тариф обрати? <span class="accent">Дві відповіді — і підкажу</span>
+      </p>
+
+      <fieldset class="quiz__q">
+        <legend>1. Ваш досвід у Таро</legend>
+        <div class="chips">
+          {
+            quiz.experience.map((t, i) => (
+              <button type="button" class="chip" aria-pressed="false" data-q="exp" data-v={i}>
+                {t}
+              </button>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="quiz__q">
+        <legend>2. Який формат вам ближчий</legend>
+        <div class="chips">
+          {
+            quiz.pace.map((t, i) => (
+              <button type="button" class="chip" aria-pressed="false" data-q="pace" data-v={i}>
+                {t}
+              </button>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="quiz__result" aria-live="polite" data-result hidden>
+        <p>Вам підходить тариф <strong class="accent-strong" data-rec></strong>. <span data-why></span></p>
+        <p class="quiz__note" data-note hidden></p>
+      </div>
+    </div>
+
+    <ul class="plans" role="list">
+      {
+        plans.map((p) => (
+          <li class:list={['plan', p.featured && 'plan--featured']} data-plan={p.id}>
+            <span class="plan__badge">Ваш вибір</span>
+            <div class="plan__head">
+              <h3 class="plan__name">{p.name}</h3>
+              <p class="plan__price">
+                {p.price} <span>грн</span>
+              </p>
+              <p class="plan__sub">{p.subtitle}</p>
+            </div>
+            <div class="plan__rule" />
+            <p class="plan__label">Що входить</p>
+            <ul class="plan__list" role="list">
+              {p.items.map((item) => (
+                <li>
+                  <Icon name="check" size={18} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <Button href="#contacts" variant={p.featured ? 'primary' : 'ghost'} block="always">
+              Приєднатися до навчання
+            </Button>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { plans, quiz } from '../../data/content';
+
+  const root = document.querySelector<HTMLElement>('[data-quiz]');
+  if (root) {
+    const state: { exp: number | null; pace: number | null } = { exp: null, pace: null };
+    const result = root.querySelector<HTMLElement>('[data-result]')!;
+    const note = root.querySelector<HTMLElement>('[data-note]')!;
+
+    const render = () => {
+      root.querySelectorAll<HTMLButtonElement>('[data-q]').forEach((b) => {
+        const key = b.dataset.q as 'exp' | 'pace';
+        b.setAttribute('aria-pressed', String(state[key] === Number(b.dataset.v)));
+      });
+
+      const pace = state.pace;
+      result.hidden = pace === null;
+      document.querySelectorAll<HTMLElement>('[data-plan]').forEach((el, i) => {
+        el.classList.toggle('is-recommended', pace === i);
+      });
+      if (pace === null) return;
+
+      result.querySelector('[data-rec]')!.textContent = plans[pace].name;
+      result.querySelector('[data-why]')!.textContent = quiz.why[pace];
+
+      let text = '';
+      if (state.exp === 0 && pace === 0) text = quiz.notes.beginnerSelfPaced;
+      if (state.exp === 2 && pace < 2) text = quiz.notes.proNeedsMaster;
+      note.textContent = text;
+      note.hidden = !text;
+    };
+
+    root.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-q]');
+      if (!btn) return;
+      state[btn.dataset.q as 'exp' | 'pace'] = Number(btn.dataset.v);
+      render();
+    });
+  }
+</script>
+
+<style>
+  .prices-section {
+    background: radial-gradient(ellipse 80% 20% at 50% 25%, rgb(var(--color-orchid) / 0.22), transparent 70%);
+  }
+
+  /* ── Quiz ── */
+  .quiz {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-md);
+    padding: var(--card-pad);
+    background: var(--color-plum-900);
+    border: 1px solid var(--line-gold-soft);
+    border-radius: var(--radius-lg);
+  }
+
+  .quiz__title {
+    font-family: var(--font-display);
+    font-size: var(--fs-h3-lg);
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .quiz__q {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .quiz__q legend {
+    padding: 0;
+    margin-bottom: var(--space-3);
+    font-size: 0.875rem;
+    color: var(--color-text-subtle);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .chip {
+    min-height: var(--tap);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--line-ghost);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--color-text);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.25;
+    text-align: left;
+    transition:
+      background-color var(--dur-fast) ease,
+      color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease;
+  }
+
+  .chip:hover {
+    border-color: var(--color-gold);
+  }
+
+  .chip[aria-pressed='true'] {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  .quiz__result {
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-sm);
+    background: rgb(var(--color-gold-rgb) / 0.12);
+    border: 1px solid rgb(var(--color-gold-rgb) / 0.4);
+  }
+
+  .accent-strong {
+    color: var(--color-gold);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .quiz__note {
+    margin-top: var(--space-2);
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  /* ── Plans ── */
+  .plans {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--grid-gap);
+    margin: var(--stack-md) 0 0;
+    align-items: stretch;
+  }
+
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-md);
+    padding: var(--card-pad);
+    background: var(--color-plum-800);
+    border: 1px solid var(--line-hairline);
+    border-radius: var(--radius-lg);
+    transition: border-color var(--dur-base) ease;
+  }
+
+  .plan--featured {
+    background: linear-gradient(180deg, var(--color-plum-600) 0%, var(--color-plum-800) 55%);
+    border-color: var(--line-gold-accent);
+  }
+
+  .plan.is-recommended {
+    border-color: var(--color-gold);
+  }
+
+  .plan__badge {
+    display: none;
+    align-self: flex-start;
+    align-items: center;
+    min-height: 1.75rem;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .plan.is-recommended .plan__badge {
+    display: inline-flex;
+  }
+
+  /* Мобільний: назва і ціна в одному рядку */
+  .plan__head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'name price'
+      'sub  sub';
+    align-items: baseline;
+    column-gap: var(--space-3);
+    row-gap: var(--space-1);
+  }
+
+  .plan__name {
+    grid-area: name;
+    font-size: var(--fs-h3-lg);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .plan__price {
+    grid-area: price;
+    font-family: var(--font-display);
+    font-size: var(--fs-price);
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+    font-variant-numeric: lining-nums;
+  }
+
+  .plan__price span {
+    font-size: 0.6em;
+    font-weight: 600;
+  }
+
+  .plan__sub {
+    grid-area: sub;
+    font-size: 0.875rem;
+    color: var(--color-text-subtle);
+  }
+
+  .plan--featured .plan__sub,
+  .plan--featured .plan__label {
+    color: var(--color-text-muted);
+  }
+
+  .plan__rule {
+    height: 1px;
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .plan__label {
+    display: none;
+    font-size: 0.8125rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    color: var(--color-text-subtle);
+  }
+
+  .plan__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex-grow: 1;
+    margin: 0;
+    font-size: var(--fs-small);
+    color: var(--color-text-strong);
+  }
+
+  .plan__list li {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .plan__list :global(svg) {
+    flex: none;
+    margin-top: 0.2em;
+    color: var(--color-rose);
+  }
+
+  @media (min-width: 64em) {
+    .quiz {
+      padding: var(--space-8) var(--space-8);
+    }
+
+    .chip {
+      padding-inline: 1.125rem;
+    }
+
+    .plans {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: var(--stack-lg);
+    }
+
+    .plan {
+      padding: var(--space-8) var(--space-7);
+      gap: var(--space-5);
+    }
+
+    .plan__head {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'name'
+        'sub'
+        'price';
+      row-gap: var(--space-1);
+    }
+
+    .plan__price {
+      margin-top: var(--space-4);
+    }
+
+    .plan__sub {
+      font-size: var(--fs-small);
+    }
+
+    .plan__label {
+      display: block;
+    }
+
+    .plan__list {
+      font-size: 1rem;
+      gap: var(--space-4);
+    }
+  }
+</style>

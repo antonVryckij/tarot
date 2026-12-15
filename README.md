@@ -1,1 +1,71 @@
-# tarot
+# Таро Манара — лендінг курсу
+
+Лендінг навчального курсу Лариси Вруцької. Прототип для тестування — розгортається на GitHub Pages:
+**https://antonvryckij.github.io/tarot/**
+
+Дизайн-джерело: артефакт «Таро Манара — лендінг курсу» (дошки «Десктоп» 1440px і «Мобільна версія» 390px).
+
+## Стек
+
+- [Astro](https://astro.build) — статична генерація, 0 KB JS за замовчуванням; JS є лише в трьох острівцях (меню, квіз тарифу, аудіо).
+- Чистий CSS із custom properties (без Tailwind/препроцесорів), scoped-стилі в компонентах.
+- Шрифти self-hosted через Fontsource (Cormorant Garamond + Manrope, з кирилицею) — без запитів до Google Fonts.
+- `astro:assets` — фото автоматично конвертуються в AVIF/WebP з `srcset` під різні екрани.
+- SEO: `<title>`/description, canonical, Open Graph, JSON-LD `Course` з цінами, `sitemap-index.xml`, `robots.txt`.
+
+## Команди
+
+```bash
+npm install
+npm run dev       # http://localhost:4321/tarot/
+npm run build     # → dist/
+npm run preview
+```
+
+## Деплой
+
+`.github/workflows/deploy.yml` збирає і публікує сайт на кожен push у `main` (або вручну через Actions → Run workflow).
+Один раз треба увімкнути: **Settings → Pages → Source: GitHub Actions**.
+
+Для власного домену: задати `SITE_URL` і `BASE_PATH=/` (див. `astro.config.mjs`).
+
+## Структура
+
+```
+src/
+  styles/tokens.css      ← дизайн-токени (єдине джерело значень)
+  styles/base.css        ← reset, типографіка, .container / .section
+  data/content.ts        ← увесь текст сторінки
+  components/ui/         ← Button, Icon, SectionHeading, StatList
+  components/sections/   ← Hero, Course, About, Example, Reviews, Prices, ForWhom, Contacts
+  components/SiteHeader.astro
+  layouts/BaseLayout.astro ← <head>, SEO, шрифти
+```
+
+## Дизайн-система
+
+Усі значення — в `src/styles/tokens.css`. У компонентах **лише `var(--…)`**, жодних hex чи «магічних» px.
+
+**Брейкпоінти (mobile-first):** `40em` (640) · `48em` (768, планшет — дві колонки в «Про автора» і «Приклад») · `64em` (1024, десктоп).
+
+**Fluid-шкала.** Розміри шрифтів і відступів плавно інтерполюються між макетами 390px і 1440px через `clamp()`, тому між брейкпоінтами немає стрибків.
+
+| Токен | Mobile → Desktop | Де |
+|---|---|---|
+| `--fs-hero` | 64 → 104 | H1 |
+| `--fs-display` | 56 → 88 | назва карти в «Приклад» |
+| `--fs-h2` | 38 → 58 | заголовки секцій |
+| `--fs-stat` | 32 → 46 | цифри |
+| `--fs-h3-lg` / `--fs-h3` | 26 → 30 / 22 → 26 | підзаголовки / картки |
+| `--fs-lead` / `--fs-body-lg` / `--fs-body` | 17→21 / 16→19 / 16→17 | текст |
+| `--section-space` | 64 → 132 | вертикальний ритм між секціями |
+| `--stack-lg` | 24 → 44 | заголовок секції → контент |
+| `--card-pad` | 22 → 34 | внутрішній відступ карток |
+| `--grid-gap` | 12 → 22 | між картками |
+
+**Кольори:** фон `--color-night`, поверхні `--color-plum-*`, акценти `--color-gold` (CTA, цифри, курсив у заголовках) і `--color-rose` (overline, галочки, ключові слова), текст від `--color-text` до `--color-text-faint`.
+
+**Правила:**
+- Кожна секція = `.section` + `.container`, заголовок — `<SectionHeading>` (overline + h2 з золотим курсивом).
+- Кнопки — тільки `<Button>` (`primary` / `ghost`), висота 54px, зона дотику ≥ 44px.
+- Нова секція → новий файл у `components/sections/`, тексти → `data/content.ts`.
