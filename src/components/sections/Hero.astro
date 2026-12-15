@@ -1,0 +1,171 @@
+---
+import { Picture } from 'astro:assets';
+import Button from '../ui/Button.astro';
+import StatList from '../ui/StatList.astro';
+import heroImg from '../../assets/img/hero-larysa.jpg';
+import { stats, site } from '../../data/content';
+---
+
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__intro">
+      <p class="overline">Навчальний курс</p>
+      <h1 id="hero-title">Таро<br />Манара</h1>
+    </div>
+
+    <div class="hero__media">
+      <Picture
+        src={heroImg}
+        alt="Лариса Вруцька з колодою Таро"
+        formats={['avif', 'webp']}
+        widths={[400, 640, 800, 1120, 1400]}
+        sizes="(min-width: 64em) 560px, calc(100vw - 2.5rem)"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="hero__body">
+      <p class="hero__author">Автор курсу і наставник — <strong>{site.author}</strong></p>
+      <p class="hero__tagline">Глибина, стосунки, сексуальність і психологія особистості — у кожному розкладі.</p>
+      <div class="hero__ctas">
+        <Button href="#prices" iconEnd="chevrons" block="mobile">Обрати тариф</Button>
+        <Button href="#about" variant="ghost" class="hero__secondary">Про автора</Button>
+      </div>
+      <StatList items={stats.hero} class="hero__stats" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-top: calc(var(--header-h) + var(--space-6));
+    padding-bottom: calc(var(--section-space) / 2);
+    background:
+      radial-gradient(ellipse 80% 35% at 50% 35%, rgb(var(--color-orchid) / 0.45), transparent 70%),
+      linear-gradient(180deg, var(--color-dusk) 0%, var(--color-dusk-2) 55%, var(--color-night) 100%);
+  }
+
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'intro'
+      'media'
+      'body';
+    row-gap: var(--stack-md);
+  }
+
+  .hero__intro {
+    grid-area: intro;
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-md);
+  }
+
+  h1 {
+    font-size: var(--fs-hero);
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+
+  .hero__media {
+    grid-area: media;
+    margin-block: var(--space-1);
+  }
+
+  .hero__media :global(img) {
+    width: 100%;
+    aspect-ratio: 7 / 8;
+    object-fit: cover;
+    object-position: 30% center;
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-photo);
+  }
+
+  .hero__body {
+    grid-area: body;
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-md);
+  }
+
+  .hero__author {
+    font-size: var(--fs-lead);
+    color: var(--color-text-soft);
+    max-width: var(--measure);
+  }
+
+  .hero__author strong {
+    color: var(--color-text-bright);
+    font-weight: 600;
+  }
+
+  .hero__tagline {
+    color: var(--color-text-subtle);
+    max-width: var(--measure);
+  }
+
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-1);
+  }
+
+  .hero__ctas :global(.hero__secondary) {
+    display: none;
+  }
+
+  .hero__body :global(.hero__stats) {
+    margin-top: var(--space-3);
+  }
+
+  @media (min-width: 40em) {
+    .hero__media :global(img) {
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero__ctas :global(.hero__secondary) {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 64em) {
+    .hero {
+      padding-top: calc(var(--header-h) + var(--space-16));
+      background:
+        radial-gradient(ellipse 55% 50% at 72% 55%, rgb(var(--color-orchid) / 0.45), transparent 70%),
+        linear-gradient(180deg, var(--color-dusk) 0%, var(--color-dusk-2) 55%, var(--color-night) 100%);
+    }
+
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas:
+        '.     media'
+        'intro media'
+        'body  media'
+        '.     media';
+      column-gap: var(--space-16);
+      row-gap: var(--stack-md);
+    }
+
+    .hero__media {
+      margin: 0;
+    }
+
+    .hero__media :global(img) {
+      aspect-ratio: auto;
+      height: 37.5rem;
+    }
+
+    .hero__ctas {
+      margin-top: var(--space-2);
+    }
+
+    .hero__body :global(.hero__stats) {
+      margin-top: var(--space-5);
+    }
+  }
+</style>

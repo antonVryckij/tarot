@@ -1,0 +1,38 @@
+---
+// Заголовок секції: overline + h2. Акцентну частину h2 передавайте в slot "accent".
+interface Props {
+  overline?: string;
+  id?: string;
+  align?: 'start' | 'center';
+  class?: string;
+}
+
+const { overline, id, align = 'start', class: className } = Astro.props;
+---
+
+<header class:list={['section-head', `section-head--${align}`, className]}>
+  {overline && <p class="overline">{overline}</p>}
+  <h2 id={id}>
+    <slot />
+    {Astro.slots.has('accent') && (
+      <span class="accent">
+        <slot name="accent" />
+      </span>
+    )}
+  </h2>
+</header>
+
+<style>
+  .section-head--center {
+    align-items: center;
+    text-align: center;
+  }
+
+  h2 {
+    max-width: 30ch;
+  }
+
+  .section-head--center h2 {
+    max-width: 24ch;
+  }
+</style>

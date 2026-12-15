@@ -1,0 +1,96 @@
+---
+import Icon, { type Name } from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'ghost';
+  /** 'always' — на всю ширину завжди; 'mobile' — лише до 640px */
+  block?: 'always' | 'mobile' | false;
+  size?: 'md' | 'lg';
+  iconStart?: Name;
+  iconEnd?: Name;
+  external?: boolean;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  href,
+  variant = 'primary',
+  block = false,
+  size = 'md',
+  iconStart,
+  iconEnd,
+  external = false,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, block && `btn--block-${block}`, className]}
+  {...(external ? { target: '_blank', rel: 'noopener' } : {})}
+  {...rest}
+>
+  {iconStart && <Icon name={iconStart} size={22} />}
+  <span><slot /></span>
+  {iconEnd && <Icon name={iconEnd} size={18} />}
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    min-height: var(--btn-h);
+    padding-inline: var(--space-8);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-body);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    transition:
+      background-color var(--dur-fast) ease,
+      border-color var(--dur-fast) ease,
+      color var(--dur-fast) ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .btn--lg {
+    min-height: 3.5rem;
+  }
+
+  .btn--primary {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  .btn--primary:hover {
+    background: var(--color-gold-hover);
+  }
+
+  .btn--ghost {
+    border: 1px solid var(--line-ghost);
+    color: var(--color-text);
+  }
+
+  .btn--ghost:hover {
+    border-color: var(--color-gold);
+  }
+
+  .btn--block-always {
+    display: flex;
+    width: 100%;
+  }
+
+  @media (max-width: 39.99em) {
+    .btn--block-mobile {
+      display: flex;
+      width: 100%;
+    }
+  }
+</style>
