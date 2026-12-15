@@ -2,7 +2,7 @@
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { plans, quiz } from '../../data/content';
+import { plans, planBonus, quiz } from '../../data/content';
 ---
 
 <section id="prices" class="section prices-section" aria-labelledby="prices-title">
@@ -71,6 +71,12 @@ import { plans, quiz } from '../../data/content';
                 </li>
               ))}
             </ul>
+            <p class="plan__bonus">
+              <Icon name="gift" size={18} />
+              <span>
+                <strong>Бонус:</strong> {planBonus}
+              </span>
+            </p>
             <Button href="#contacts" variant={p.featured ? 'primary' : 'ghost'} block="always">
               Приєднатися до навчання
             </Button>
@@ -335,6 +341,29 @@ import { plans, quiz } from '../../data/content';
   .plan__list li {
     display: flex;
     gap: var(--space-3);
+  }
+
+  .plan__bonus {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: rgb(var(--color-gold-rgb) / 0.1);
+    border: 1px dashed rgb(var(--color-gold-rgb) / 0.45);
+    font-size: var(--fs-small);
+    color: var(--color-text);
+  }
+
+  .plan__bonus :global(svg) {
+    flex: none;
+    margin-top: 0.15em;
+    color: var(--color-gold);
+  }
+
+  .plan__bonus strong {
+    color: var(--color-gold);
+    font-weight: 600;
   }
 
   .plan__list :global(svg) {
