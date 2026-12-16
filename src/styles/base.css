@@ -158,6 +158,8 @@ p {
 .section {
   padding-block: calc(var(--section-space) / 2);
   position: relative;
+  isolation: isolate;   /* декор (Glow, CardFan) з z-index:-1 лишається під контентом секції */
+  overflow-x: clip;     /* кола й карти можуть виходити за край екрана */
 }
 
 .section-head {

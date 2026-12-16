@@ -1,4 +1,5 @@
 ---
+import Glow from '../decor/Glow.astro';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
@@ -6,6 +7,8 @@ import { plans, planCertificate, quiz } from '../../data/content';
 ---
 
 <section id="prices" class="section prices-section" aria-labelledby="prices-title">
+  <Glow x="92%" y="18%" />
+  <Glow tone="accent-2" x="4%" y="78%" />
   <div class="container">
     <SectionHeading overline="Оберіть формат" id="prices-title">
       Тарифи <Fragment slot="accent">на навчання</Fragment>
@@ -148,10 +151,6 @@ import { plans, planCertificate, quiz } from '../../data/content';
 </script>
 
 <style>
-  .prices-section {
-    background: radial-gradient(ellipse 80% 20% at 50% 25%, rgb(var(--color-glow) / 0.06), transparent 70%);
-  }
-
   /* ── Quiz ── */
   .quiz {
     display: flex;

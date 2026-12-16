@@ -1,0 +1,64 @@
+---
+// Декоративне «віяло» з трьох карт Таро (сорочкою догори): тонкий контур,
+// внутрішня рамка і зірка в центрі. Чисто візуальний елемент — aria-hidden.
+// Розмір віяла задається шириною контейнера (--fan-w), кут розкриття — --fan-spread.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const cards = [-1, 0, 1];
+---
+
+<div class:list={['fan', className]} aria-hidden="true">
+  {
+    cards.map((i) => (
+      <span class="fan__card" style={`--i:${i}`}>
+        <svg class="fan__star" viewBox="0 0 24 24">
+          <path d="M12 2.5l1.6 7.9L21.5 12l-7.9 1.6L12 21.5l-1.6-7.9L2.5 12l7.9-1.6z" />
+        </svg>
+      </span>
+    ))
+  }
+</div>
+
+<style>
+  .fan {
+    --fan-w: 16rem;
+    --fan-spread: 13deg;
+    position: absolute;
+    z-index: -1;
+    width: var(--fan-w);
+    aspect-ratio: 7 / 12;
+    pointer-events: none;
+  }
+
+  .fan__card {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line-strong);
+    border-radius: calc(var(--fan-w) * 0.07);
+    background: linear-gradient(160deg, var(--color-surface) 0%, var(--color-bg-deep) 100%);
+    box-shadow: 0 18px 40px rgb(var(--color-text-rgb) / 0.08);
+    transform-origin: 50% 110%;
+    transform: rotate(calc(var(--i) * var(--fan-spread)));
+  }
+
+  /* Внутрішня рамка — як на сорочці карти */
+  .fan__card::before {
+    content: '';
+    position: absolute;
+    inset: 7%;
+    border: 1px solid var(--line-soft);
+    border-radius: calc(var(--fan-w) * 0.04);
+  }
+
+  .fan__star {
+    width: 22%;
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 0.8;
+    stroke-linejoin: round;
+  }
+</style>

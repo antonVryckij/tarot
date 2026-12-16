@@ -1,9 +1,11 @@
 ---
+import Glow from '../decor/Glow.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { audience } from '../../data/content';
 ---
 
 <section id="for-whom" class="section" aria-labelledby="for-whom-title">
+  <Glow x="8%" y="55%" />
   <div class="container">
     <SectionHeading overline="Навчання Таро Манара" id="for-whom-title">
       Для кого <Fragment slot="accent">підійде навчання?</Fragment>

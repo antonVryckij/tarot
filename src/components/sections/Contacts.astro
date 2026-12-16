@@ -1,4 +1,6 @@
 ---
+import Glow from '../decor/Glow.astro';
+import CardFan from '../decor/CardFan.astro';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { site } from '../../data/content';
@@ -7,6 +9,9 @@ const year = new Date().getFullYear();
 ---
 
 <section id="contacts" class="section contacts-section" aria-labelledby="contacts-title">
+  <Glow x="50%" y="70%" size="min(56rem, 160vw)" />
+  <CardFan class="contacts__fan contacts__fan--left" />
+  <CardFan class="contacts__fan contacts__fan--right" />
   <div class="container contacts">
     <SectionHeading id="contacts-title" align="center">
       Готові почати? <Fragment slot="accent">Напишіть мені</Fragment>
@@ -30,7 +35,19 @@ const year = new Date().getFullYear();
 <style>
   .contacts-section {
     padding-bottom: var(--space-8);
-    background: radial-gradient(ellipse 100% 60% at 50% 100%, rgb(var(--color-glow) / 0.1), transparent 75%);
+  }
+
+  .contacts-section :global(.contacts__fan) {
+    display: none;
+  }
+
+  /* Мобільний і планшет: одне віяло в правому верхньому куті, частково за краєм */
+  .contacts-section :global(.contacts__fan--right) {
+    display: block;
+    --fan-w: 8rem;
+    top: -3rem;
+    right: -5.5rem;
+    opacity: 0.85;
   }
 
   .contacts {
@@ -70,9 +87,27 @@ const year = new Date().getFullYear();
   }
 
   @media (min-width: 64em) {
+    .contacts-section :global(.contacts__fan--left),
+    .contacts-section :global(.contacts__fan--right) {
+      display: block;
+      --fan-w: clamp(8.5rem, 12vw, 11.5rem);
+      top: 14%;
+      opacity: 1;
+    }
+
+    .contacts-section :global(.contacts__fan--left) {
+      left: max(-3rem, calc(50% - 44rem));
+      --fan-spread: -13deg;
+    }
+
+    .contacts-section :global(.contacts__fan--right) {
+      right: max(-3rem, calc(50% - 44rem));
+    }
+  }
+
+  @media (min-width: 64em) {
     .contacts-section {
       padding-bottom: var(--space-16);
-      background: radial-gradient(ellipse 70% 70% at 50% 100%, rgb(var(--color-glow) / 0.1), transparent 70%);
     }
   }
 </style>

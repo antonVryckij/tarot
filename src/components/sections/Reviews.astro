@@ -1,9 +1,11 @@
 ---
+import Glow from '../decor/Glow.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { testimonials } from '../../data/content';
 ---
 
 <section id="reviews" class="section" aria-labelledby="reviews-title">
+  <Glow tone="accent-2" x="6%" y="45%" />
   <div class="container">
     <SectionHeading overline="Зворотний зв’язок" id="reviews-title">
       Відгуки про мою роботу <Fragment slot="accent">в наставництві та кураторстві</Fragment>

@@ -9,9 +9,8 @@ export const site = {
   brand: 'Лариса Вруцька · Таро',
   brandShort: 'Лариса Вруцька',
   locale: 'uk_UA',
-  // TODO: замінити на реальні посилання
-  instagram: 'https://instagram.com/',
-  telegram: 'https://t.me/',
+  instagram: 'https://www.instagram.com/lara.taro.manara/',
+  telegram: 'https://t.me/lara_vrutska',
 };
 
 export const nav = [

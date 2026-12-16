@@ -1,0 +1,40 @@
+---
+// Круглий м'який градієнт-підсвітка для фону секції.
+// Позиція і розмір — у будь-яких CSS-одиницях; колір — один з двох акцентів палітри.
+// Батьківський елемент має бути position: relative і обрізати переповнення (.section це робить).
+interface Props {
+  tone?: 'accent' | 'accent-2';
+  x: string; // центр кола по горизонталі, напр. '80%'
+  y: string; // центр кола по вертикалі, напр. '30%'
+  size?: string; // діаметр, напр. 'min(40rem, 120vw)'
+}
+
+const { tone = 'accent', x, y, size = 'min(40rem, 110vw)' } = Astro.props;
+---
+
+<span class:list={['glow', `glow--${tone}`]} style={`--x:${x};--y:${y};--size:${size}`} aria-hidden="true"></span>
+
+<style>
+  .glow {
+    position: absolute;
+    z-index: -1;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    background: radial-gradient(circle closest-side, rgb(var(--glow-rgb) / var(--glow-a)), transparent);
+  }
+
+  .glow--accent {
+    --glow-rgb: var(--color-accent-rgb);
+    --glow-a: 0.2;
+  }
+
+  .glow--accent-2 {
+    --glow-rgb: var(--color-glow-2);
+    --glow-a: 0.26;
+  }
+</style>

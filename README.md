@@ -37,6 +37,7 @@ src/
   styles/base.css        ← reset, типографіка, .container / .section
   data/content.ts        ← увесь текст сторінки
   components/ui/         ← Button, Icon, SectionHeading, StatList
+  components/decor/     ← Glow, CardFan (фоновий декор)
   components/sections/   ← Hero, Course, About, Reviews, Prices, ForWhom, Contacts
   components/SiteHeader.astro
   layouts/BaseLayout.astro ← <head>, SEO, шрифти
@@ -63,6 +64,8 @@ src/
 | `--grid-gap` | 12 → 22 | між картками |
 
 **Кольори:** світла палітра — слонова кістка + алий + антична охра. Фон `--color-bg` / `--color-bg-deep`, поверхні `--color-surface*`, акценти `--color-accent` (алий: CTA, ціни, курсив у заголовках, виділені пункти тарифів) і `--color-accent-2` (охра: overline, іконки, лінії, сертифікат), текст від `--color-text` до `--color-text-faint`. Імена семантичні — щоб змінити палітру, достатньо правити `tokens.css`. Усі пари текст/фон проходять WCAG AA.
+
+**Декор:** `components/decor/Glow.astro` — кругла м'яка підсвітка (алий або золото), позиція й діаметр через пропси; `components/decor/CardFan.astro` — віяло з трьох карт сорочкою догори (hero за фото, «Контакти»). Обидва `aria-hidden` і лежать під контентом через `isolation` на `.section`.
 
 **Правила:**
 - Кожна секція = `.section` + `.container`, заголовок — `<SectionHeading>` (overline + h2 з золотим курсивом).

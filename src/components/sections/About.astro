@@ -1,4 +1,5 @@
 ---
+import Glow from '../decor/Glow.astro';
 import { Picture } from 'astro:assets';
 import SectionHeading from '../ui/SectionHeading.astro';
 import StatList from '../ui/StatList.astro';
@@ -7,6 +8,7 @@ import { stats } from '../../data/content';
 ---
 
 <section id="about" class="section" aria-labelledby="about-title">
+  <Glow x="96%" y="35%" />
   <div class="container about">
     <SectionHeading overline="Про автора" id="about-title" class="about__head">
       Давайте <Fragment slot="accent">знайомитися</Fragment>

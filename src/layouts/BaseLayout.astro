@@ -27,7 +27,7 @@ const jsonLd = {
   name: 'Таро Манара',
   description,
   inLanguage: 'uk',
-  provider: { '@type': 'Person', name: site.author },
+  provider: { '@type': 'Person', name: site.author, sameAs: [site.instagram, site.telegram] },
   offers: plans.map((p) => ({
     '@type': 'Offer',
     name: p.name,
