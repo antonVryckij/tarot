@@ -2,7 +2,7 @@
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { plans, planBonus, planCertificate, quiz } from '../../data/content';
+import { plans, planCertificate, quiz } from '../../data/content';
 ---
 
 <section id="prices" class="section prices-section" aria-labelledby="prices-title">
@@ -88,22 +88,14 @@ import { plans, planBonus, planCertificate, quiz } from '../../data/content';
                 </div>
               )}
             </div>
-            <div class="plan__perks">
-              {p.certificate && (
-                <p class="plan__perk plan__perk--cert">
-                  <Icon name="award" size={22} />
-                  <span>
-                    <strong>Сертифікат</strong> {planCertificate}
-                  </span>
-                </p>
-              )}
-              <p class="plan__perk plan__perk--bonus">
-                <Icon name="gift" size={22} />
+            {p.certificate && (
+              <p class="plan__cert">
+                <Icon name="award" size={22} />
                 <span>
-                  <strong>Бонус:</strong> {planBonus}
+                  <strong>Сертифікат</strong> {planCertificate}
                 </span>
               </p>
-            </div>
+            )}
             <Button href="#contacts" variant={p.featured ? 'primary' : 'ghost'} block="always">
               Приєднатися до навчання
             </Button>
@@ -409,51 +401,33 @@ import { plans, planBonus, planCertificate, quiz } from '../../data/content';
     color: var(--color-gold);
   }
 
-  /* Сертифікат і бонус — окремі блоки внизу картки */
-  .plan__perks {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-  }
-
-  .plan__perk {
+  /* Сертифікат — окремий блок внизу картки */
+  .plan__cert {
     display: flex;
     align-items: flex-start;
     gap: var(--space-3);
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-4);
     border-radius: var(--radius-sm);
+    background: rgb(var(--color-gold-rgb) / 0.14);
+    border: 1px solid var(--line-gold-strong);
     font-size: var(--fs-small);
     color: var(--color-text);
   }
 
-  .plan__perk :global(svg) {
+  .plan__cert :global(svg) {
     flex: none;
     margin-top: 0.05em;
     color: var(--color-gold);
   }
 
-  .plan__perk strong {
-    color: var(--color-gold);
-    font-weight: 600;
-  }
-
-  .plan__perk--cert {
-    padding-block: var(--space-4);
-    background: rgb(var(--color-gold-rgb) / 0.14);
-    border: 1px solid var(--line-gold-strong);
-  }
-
-  .plan__perk--cert strong {
+  .plan__cert strong {
     display: block;
     margin-bottom: var(--space-1);
+    color: var(--color-gold);
     font-size: 0.8125rem;
+    font-weight: 600;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
-  }
-
-  .plan__perk--bonus {
-    background: rgb(var(--color-gold-rgb) / 0.06);
-    border: 1px dashed rgb(var(--color-gold-rgb) / 0.45);
   }
 
   @media (min-width: 64em) {
