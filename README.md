@@ -37,7 +37,7 @@ src/
   styles/base.css        ← reset, типографіка, .container / .section
   data/content.ts        ← увесь текст сторінки
   components/ui/         ← Button, Icon, SectionHeading, StatList
-  components/sections/   ← Hero, Course, About, Example, Reviews, Prices, ForWhom, Contacts
+  components/sections/   ← Hero, Course, About, Reviews, Prices, ForWhom, Contacts
   components/SiteHeader.astro
   layouts/BaseLayout.astro ← <head>, SEO, шрифти
 ```
@@ -46,14 +46,13 @@ src/
 
 Усі значення — в `src/styles/tokens.css`. У компонентах **лише `var(--…)`**, жодних hex чи «магічних» px.
 
-**Брейкпоінти (mobile-first):** `40em` (640) · `48em` (768, планшет — дві колонки в «Про автора» і «Приклад») · `64em` (1024, десктоп).
+**Брейкпоінти (mobile-first):** `40em` (640) · `48em` (768, планшет — дві колонки в «Про автора», «Відгуках» і «Для кого») · `64em` (1024, десктоп).
 
 **Fluid-шкала.** Розміри шрифтів і відступів плавно інтерполюються між макетами 390px і 1440px через `clamp()`, тому між брейкпоінтами немає стрибків.
 
 | Токен | Mobile → Desktop | Де |
 |---|---|---|
 | `--fs-hero` | 64 → 104 | H1 |
-| `--fs-display` | 56 → 88 | назва карти в «Приклад» |
 | `--fs-h2` | 38 → 58 | заголовки секцій |
 | `--fs-stat` | 32 → 46 | цифри |
 | `--fs-h3-lg` / `--fs-h3` | 26 → 30 / 22 → 26 | підзаголовки / картки |
@@ -63,7 +62,7 @@ src/
 | `--card-pad` | 22 → 34 | внутрішній відступ карток |
 | `--grid-gap` | 12 → 22 | між картками |
 
-**Кольори:** фон `--color-night`, поверхні `--color-plum-*`, акценти `--color-gold` (CTA, цифри, курсив у заголовках) і `--color-rose` (overline, галочки, ключові слова), текст від `--color-text` до `--color-text-faint`.
+**Кольори:** світла палітра — слонова кістка + алий + антична охра. Фон `--color-bg` / `--color-bg-deep`, поверхні `--color-surface*`, акценти `--color-accent` (алий: CTA, ціни, курсив у заголовках, виділені пункти тарифів) і `--color-accent-2` (охра: overline, іконки, лінії, сертифікат), текст від `--color-text` до `--color-text-faint`. Імена семантичні — щоб змінити палітру, достатньо правити `tokens.css`. Усі пари текст/фон проходять WCAG AA.
 
 **Правила:**
 - Кожна секція = `.section` + `.container`, заголовок — `<SectionHeading>` (overline + h2 з золотим курсивом).

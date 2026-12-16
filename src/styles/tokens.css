@@ -8,44 +8,42 @@
  */
 
 :root {
-  /* ── Color: base palette ─────────────────────────────── */
-  --color-night: #16101a;          /* фон сторінки */
-  --color-dusk: #1c1322;           /* верх hero-градієнта */
-  --color-dusk-2: #20152a;
-  --color-plum-900: #1e1624;       /* поглиблена панель (квіз) */
-  --color-plum-800: #2a1f31;       /* поверхня карток */
-  --color-plum-700: #2f2436;       /* плейсхолдери */
-  --color-plum-600: #3a2640;       /* підсвічена поверхня */
-  --color-orchid: 120 52 112;      /* RGB-канали для свічення (rgb(var(--color-orchid) / a)) */
+  /* ── Color ───────────────────────────────────────────────
+   * Світла палітра: слонова кістка + алий + антична охра.
+   * Імена семантичні (роль, а не відтінок), щоб палітру можна було міняти,
+   * не чіпаючи компоненти. Усі пари текст/фон проходять WCAG AA.
+   */
+  --color-bg: #f6efe3;              /* слонова кістка — фон сторінки */
+  --color-bg-deep: #eee3d1;         /* пісочний — низ градієнтів, тонування */
+  --color-surface: #fcf8f1;         /* картки */
+  --color-surface-sunken: #f1e7d8;  /* поглиблена панель (квіз) */
+  --color-surface-raised: #f8e9e1;  /* виділена картка (рекомендований тариф) */
+  --color-glow: 176 48 42;          /* RGB-канали для м'якого теплого свічення */
 
-  --color-gold: #d9b77e;           /* головний акцент: CTA, цифри, курсив */
-  --color-gold-rgb: 217 183 126;
-  --color-gold-hover: #e4c590;
-  --color-rose: #e7a3a0;           /* другий акцент: overline, галочки, ключові слова */
-  --color-ink: #1a1220;            /* текст на золотому */
+  --color-accent: #b0302a;          /* алий — CTA, курсив у заголовках, ціни */
+  --color-accent-rgb: 176 48 42;
+  --color-accent-hover: #922520;
+  --color-on-accent: #fbf5ec;       /* текст на алому */
+  --color-accent-2: #8a5c22;        /* охра — overline, іконки, цифри, лінії */
+  --color-accent-2-rgb: 138 92 34;
 
-  /* Text — від найяскравішого до найтихішого */
-  --color-text: #f5eee6;
-  --color-text-bright: #ffffff;    /* виділене ім'я */
-  --color-text-soft: #ddd0d8;      /* підзаголовок hero */
-  --color-text-strong: #e8dee6;    /* лід-абзаци */
-  --color-text-muted: #cdbfd0;     /* основний текст абзаців */
-  --color-text-subtle: #bbaec0;    /* підписи, метадані */
-  --color-text-faint: #a597aa;     /* футер */
-
-  /* Tarot card face */
-  --color-card-paper-1: #f7efe3;
-  --color-card-paper-2: #e6d3b8;
-  --color-card-ink: #2a1f31;
-  --color-card-line: #7a4e2e;
+  /* Text — від найконтрастнішого до найтихішого */
+  --color-text: #2a1a16;
+  --color-text-bright: #1c100d;     /* виділене ім'я */
+  --color-text-soft: #3b2822;       /* підзаголовок hero */
+  --color-text-strong: #3b2822;     /* лід-абзаци */
+  --color-text-muted: #54413a;      /* основний текст абзаців */
+  --color-text-subtle: #685248;     /* підписи, метадані */
+  --color-text-faint: #76615a;      /* футер */
+  --color-text-rgb: 42 26 22;
 
   /* Lines */
-  --line-gold-soft: rgb(var(--color-gold-rgb) / 0.22);
-  --line-gold: rgb(var(--color-gold-rgb) / 0.3);
-  --line-gold-strong: rgb(var(--color-gold-rgb) / 0.5);
-  --line-gold-accent: rgb(var(--color-gold-rgb) / 0.6);
-  --line-hairline: rgb(255 255 255 / 0.08);
-  --line-ghost: rgb(245 238 230 / 0.28);   /* обвідка secondary-кнопок */
+  --line-soft: rgb(var(--color-accent-2-rgb) / 0.22);
+  --line: rgb(var(--color-accent-2-rgb) / 0.32);
+  --line-strong: rgb(var(--color-accent-2-rgb) / 0.5);
+  --line-accent: rgb(var(--color-accent-rgb) / 0.55);
+  --line-hairline: rgb(var(--color-text-rgb) / 0.1);
+  --line-ghost: rgb(var(--color-text-rgb) / 0.32);   /* обвідка secondary-кнопок */
 
   /* ── Typography ──────────────────────────────────────── */
   --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
@@ -56,7 +54,6 @@
    * fluid = інтерполяція між 390px і 1440px ширини.
    */
   --fs-hero: clamp(4rem, 3.0714rem + 3.8095vw, 6.5rem);          /* 64 → 104 */
-  --fs-display: clamp(3.5rem, 2.7571rem + 3.0476vw, 5.5rem);     /* 56 → 88  */
   --fs-h2: clamp(2.375rem, 1.9107rem + 1.9048vw, 3.625rem);      /* 38 → 58  */
   --fs-stat: clamp(2rem, 1.675rem + 1.3333vw, 2.875rem);         /* 32 → 46  */
   --fs-h3-lg: clamp(1.625rem, 1.5321rem + 0.381vw, 1.875rem);    /* 26 → 30  */
@@ -106,7 +103,7 @@
 
   /* ── Radius ──────────────────────────────────────────── */
   --radius-sm: 1rem;                                               /* 16 — дрібні панелі, меню */
-  --radius-md: clamp(1.125rem, 1.0786rem + 0.1905vw, 1.25rem);          /* 18 → 20 — аудіо, скріни */
+  --radius-md: clamp(1.125rem, 1.0786rem + 0.1905vw, 1.25rem);          /* 18 → 20 */
   --radius-lg: clamp(1.25rem, 1.1107rem + 0.5714vw, 1.625rem);           /* 20 → 26 — картки        */
   --radius-xl: clamp(1.375rem, 1.2357rem + 0.5714vw, 1.75rem);           /* 22 → 28 — фото, панелі  */
   --radius-pill: 999px;
@@ -118,19 +115,18 @@
   --btn-h: 3.375rem;        /* 54 */
 
   /* ── Effects ─────────────────────────────────────────── */
-  --shadow-photo: 0 20px 50px rgb(0 0 0 / 0.5);
-  --shadow-card: 0 0 90px rgb(var(--color-gold-rgb) / 0.3), 0 40px 80px rgb(0 0 0 / 0.55);
-  --shadow-pop: 0 20px 50px rgb(0 0 0 / 0.5);
+  --shadow-photo: 0 20px 50px rgb(var(--color-text-rgb) / 0.18);
+  --shadow-pop: 0 16px 40px rgb(var(--color-text-rgb) / 0.16);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
   --dur-fast: 160ms;
   --dur-base: 240ms;
 
-  --focus-ring: 0 0 0 2px var(--color-night), 0 0 0 4px var(--color-gold);
+  --focus-ring: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
 }
 
 @media (min-width: 64em) {
   :root {
-    --shadow-photo: 0 30px 80px rgb(0 0 0 / 0.5);
+    --shadow-photo: 0 30px 70px rgb(var(--color-text-rgb) / 0.2);
   }
 }

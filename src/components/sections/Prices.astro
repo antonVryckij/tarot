@@ -149,7 +149,7 @@ import { plans, planCertificate, quiz } from '../../data/content';
 
 <style>
   .prices-section {
-    background: radial-gradient(ellipse 80% 20% at 50% 25%, rgb(var(--color-orchid) / 0.22), transparent 70%);
+    background: radial-gradient(ellipse 80% 20% at 50% 25%, rgb(var(--color-glow) / 0.06), transparent 70%);
   }
 
   /* ── Quiz ── */
@@ -158,8 +158,8 @@ import { plans, planCertificate, quiz } from '../../data/content';
     flex-direction: column;
     gap: var(--stack-md);
     padding: var(--card-pad);
-    background: var(--color-plum-900);
-    border: 1px solid var(--line-gold-soft);
+    background: var(--color-surface-sunken);
+    border: 1px solid var(--line-soft);
     border-radius: var(--radius-lg);
   }
 
@@ -211,24 +211,24 @@ import { plans, planCertificate, quiz } from '../../data/content';
   }
 
   .chip:hover {
-    border-color: var(--color-gold);
+    border-color: var(--color-accent);
   }
 
   .chip[aria-pressed='true'] {
-    background: var(--color-gold);
-    border-color: var(--color-gold);
-    color: var(--color-ink);
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-on-accent);
   }
 
   .quiz__result {
     padding: var(--space-4) var(--space-5);
     border-radius: var(--radius-sm);
-    background: rgb(var(--color-gold-rgb) / 0.12);
-    border: 1px solid rgb(var(--color-gold-rgb) / 0.4);
+    background: rgb(var(--color-accent-rgb) / 0.12);
+    border: 1px solid rgb(var(--color-accent-rgb) / 0.4);
   }
 
   .accent-strong {
-    color: var(--color-gold);
+    color: var(--color-accent);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -254,19 +254,19 @@ import { plans, planCertificate, quiz } from '../../data/content';
     flex-direction: column;
     gap: var(--stack-md);
     padding: var(--card-pad);
-    background: var(--color-plum-800);
+    background: var(--color-surface);
     border: 1px solid var(--line-hairline);
     border-radius: var(--radius-lg);
     transition: border-color var(--dur-base) ease;
   }
 
   .plan--featured {
-    background: linear-gradient(180deg, var(--color-plum-600) 0%, var(--color-plum-800) 55%);
-    border-color: var(--line-gold-accent);
+    background: linear-gradient(180deg, var(--color-surface-raised) 0%, var(--color-surface) 55%);
+    border-color: var(--line-accent);
   }
 
   .plan.is-recommended {
-    border-color: var(--color-gold);
+    border-color: var(--color-accent);
   }
 
   .plan__badge {
@@ -276,8 +276,8 @@ import { plans, planCertificate, quiz } from '../../data/content';
     min-height: 1.75rem;
     padding-inline: var(--space-3);
     border-radius: var(--radius-pill);
-    background: var(--color-gold);
-    color: var(--color-ink);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.06em;
@@ -336,7 +336,7 @@ import { plans, planCertificate, quiz } from '../../data/content';
 
   .plan__rule {
     height: 1px;
-    background: rgb(255 255 255 / 0.1);
+    background: var(--line-hairline);
   }
 
   .plan__label {
@@ -381,7 +381,7 @@ import { plans, planCertificate, quiz } from '../../data/content';
     gap: var(--space-3);
     margin-top: var(--space-2);
     padding-top: var(--stack-sm);
-    border-top: 1px solid var(--line-gold-soft);
+    border-top: 1px solid var(--line-soft);
   }
 
   .plan__extra-label {
@@ -389,7 +389,7 @@ import { plans, planCertificate, quiz } from '../../data/content';
     font-weight: 600;
     letter-spacing: var(--tracking-label);
     text-transform: uppercase;
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 
   .plan__list--extra {
@@ -398,7 +398,7 @@ import { plans, planCertificate, quiz } from '../../data/content';
   }
 
   .plan__list--extra :global(svg) {
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 
   /* Сертифікат — окремий блок внизу картки */
@@ -408,8 +408,8 @@ import { plans, planCertificate, quiz } from '../../data/content';
     gap: var(--space-3);
     padding: var(--space-4);
     border-radius: var(--radius-sm);
-    background: rgb(var(--color-gold-rgb) / 0.14);
-    border: 1px solid var(--line-gold-strong);
+    background: rgb(var(--color-accent-2-rgb) / 0.08);
+    border: 1px solid var(--line-strong);
     font-size: var(--fs-small);
     color: var(--color-text);
   }
@@ -417,13 +417,13 @@ import { plans, planCertificate, quiz } from '../../data/content';
   .plan__cert :global(svg) {
     flex: none;
     margin-top: 0.05em;
-    color: var(--color-gold);
+    color: var(--color-accent-2);
   }
 
   .plan__cert strong {
     display: block;
     margin-bottom: var(--space-1);
-    color: var(--color-gold);
+    color: var(--color-accent-2);
     font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: var(--tracking-label);

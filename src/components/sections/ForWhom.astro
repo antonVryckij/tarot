@@ -15,7 +15,7 @@ import { audience } from '../../data/content';
           <li class:list={['who', i === 0 && 'who--first']}>
             <div class="who__head">
               <h3>
-                <span class="rose">{a.key}</span> {a.rest}
+                <span class="accent-2">{a.key}</span> {a.rest}
               </h3>
               <span class="who__num" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
@@ -42,13 +42,13 @@ import { audience } from '../../data/content';
     flex-direction: column;
     gap: var(--space-3);
     padding: var(--card-pad);
-    background: var(--color-plum-800);
-    border: 1px solid var(--line-gold-strong);
+    background: var(--color-surface);
+    border: 1px solid var(--line-strong);
     border-radius: var(--radius-lg);
   }
 
   .who--first {
-    background: linear-gradient(180deg, var(--color-plum-600) 0%, var(--color-plum-800) 60%);
+    background: linear-gradient(180deg, var(--color-surface-raised) 0%, var(--color-surface) 60%);
   }
 
   .who__head {
@@ -69,7 +69,7 @@ import { audience } from '../../data/content';
     font-style: italic;
     font-weight: 600;
     line-height: 0.8;
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 
   .who p {

@@ -97,7 +97,7 @@ import { nav, site } from '../data/content';
     justify-content: space-between;
     gap: var(--space-4);
     padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
-    background: rgb(255 255 255 / 0.06);
+    background: rgb(252 248 241 / 0.72);
     border: 1px solid var(--line-hairline);
     border-radius: var(--radius-sm);
     -webkit-backdrop-filter: blur(12px);
@@ -118,7 +118,7 @@ import { nav, site } from '../data/content';
   }
 
   .brand :global(.brand__icon) {
-    color: var(--color-rose);
+    color: var(--color-accent-2);
     flex: none;
   }
 
@@ -142,15 +142,15 @@ import { nav, site } from '../data/content';
     min-height: var(--tap);
     padding-inline: var(--space-4);
     border-radius: var(--radius-pill);
-    background: var(--color-gold);
-    color: var(--color-ink);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     font-size: 0.875rem;
     font-weight: 600;
     text-decoration: none;
   }
 
   .contact:hover {
-    background: var(--color-gold-hover);
+    background: var(--color-accent-hover);
   }
 
   .burger {
@@ -178,8 +178,8 @@ import { nav, site } from '../data/content';
   .menu {
     margin-top: var(--space-2);
     padding: var(--space-3) var(--space-4) var(--space-4);
-    background: rgb(30 22 36 / 0.97);
-    border: 1px solid var(--line-gold-soft);
+    background: rgb(252 248 241 / 0.98);
+    border: 1px solid var(--line-soft);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-pop);
   }
@@ -189,7 +189,7 @@ import { nav, site } from '../data/content';
   }
 
   .menu li + li {
-    border-top: 1px solid rgb(var(--color-gold-rgb) / 0.15);
+    border-top: 1px solid var(--line-soft);
   }
 
   .menu li a {
@@ -211,8 +211,8 @@ import { nav, site } from '../data/content';
     min-height: 3.125rem;
     margin-top: var(--space-4);
     border-radius: var(--radius-pill);
-    background: var(--color-gold);
-    color: var(--color-ink);
+    background: var(--color-accent);
+    color: var(--color-on-accent);
     font-weight: 600;
     text-decoration: none;
   }
@@ -250,7 +250,7 @@ import { nav, site } from '../data/content';
     }
 
     .links a:hover {
-      color: var(--color-gold);
+      color: var(--color-accent);
     }
 
     .contact {
