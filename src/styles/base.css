@@ -11,14 +11,14 @@ html {
   text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + var(--space-4));
-  background: var(--color-night);
-  color-scheme: dark;
+  background: var(--color-bg);
+  color-scheme: light;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--color-night);
+  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-body);
   font-size: var(--fs-body);
@@ -82,7 +82,7 @@ a {
 }
 
 ::selection {
-  background: rgb(var(--color-gold-rgb) / 0.35);
+  background: rgb(var(--color-accent-rgb) / 0.35);
   color: var(--color-text);
 }
 
@@ -107,14 +107,14 @@ h3 {
   line-height: var(--lh-snug);
 }
 
-/* Акцентна частина заголовка — золотий курсив (фірмовий прийом прототипу) */
+/* Акцентна частина заголовка — алий курсив (фірмовий прийом) */
 .accent {
-  color: var(--color-gold);
+  color: var(--color-accent);
   font-style: italic;
 }
 
-.rose {
-  color: var(--color-rose);
+.accent-2 {
+  color: var(--color-accent-2);
 }
 
 p {
@@ -127,7 +127,7 @@ p {
   font-weight: 600;
   letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
-  color: var(--color-rose);
+  color: var(--color-accent-2);
   line-height: 1.4;
 }
 
@@ -158,6 +158,8 @@ p {
 .section {
   padding-block: calc(var(--section-space) / 2);
   position: relative;
+  isolation: isolate;   /* декор (Glow, CardFan) з z-index:-1 лишається під контентом секції */
+  overflow-x: clip;     /* кола й карти можуть виходити за край екрана */
 }
 
 .section-head {
@@ -192,8 +194,8 @@ p {
   z-index: 100;
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-pill);
-  background: var(--color-gold);
-  color: var(--color-ink);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: 600;
   text-decoration: none;
 }

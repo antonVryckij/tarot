@@ -1,9 +1,11 @@
 ---
+import Glow from '../decor/Glow.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
 import { testimonials } from '../../data/content';
 ---
 
 <section id="reviews" class="section" aria-labelledby="reviews-title">
+  <Glow tone="accent-2" x="6%" y="45%" />
   <div class="container">
     <SectionHeading overline="Зворотний зв’язок" id="reviews-title">
       Відгуки про мою роботу <Fragment slot="accent">в наставництві та кураторстві</Fragment>
@@ -66,8 +68,8 @@ import { testimonials } from '../../data/content';
     flex: 0 0 85%;
     scroll-snap-align: start;
     padding: var(--card-pad);
-    background: var(--color-plum-800);
-    border: 1px solid var(--line-gold-soft);
+    background: var(--color-surface);
+    border: 1px solid var(--line-soft);
     border-radius: var(--radius-lg);
   }
 
@@ -82,7 +84,7 @@ import { testimonials } from '../../data/content';
     font-size: 4.5rem;
     font-weight: 600;
     line-height: 1;
-    color: var(--color-gold);
+    color: var(--color-accent);
   }
 
   blockquote {

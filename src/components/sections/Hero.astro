@@ -1,4 +1,6 @@
 ---
+import Glow from '../decor/Glow.astro';
+import CardFan from '../decor/CardFan.astro';
 import { Picture } from 'astro:assets';
 import Button from '../ui/Button.astro';
 import StatList from '../ui/StatList.astro';
@@ -7,6 +9,8 @@ import { stats, site } from '../../data/content';
 ---
 
 <section id="top" class="hero" aria-labelledby="hero-title">
+  <Glow x="72%" y="48%" size="min(52rem, 150vw)" />
+  <Glow tone="accent-2" x="2%" y="88%" size="min(34rem, 100vw)" />
   <div class="container hero__grid">
     <div class="hero__intro">
       <p class="overline">Навчальний курс</p>
@@ -14,6 +18,7 @@ import { stats, site } from '../../data/content';
     </div>
 
     <div class="hero__media">
+      <CardFan class="hero__fan" />
       <Picture
         src={heroImg}
         alt="Лариса Вруцька з колодою Таро"
@@ -41,9 +46,10 @@ import { stats, site } from '../../data/content';
   .hero {
     padding-top: calc(var(--header-h) + var(--space-6));
     padding-bottom: calc(var(--section-space) / 2);
-    background:
-      radial-gradient(ellipse 80% 35% at 50% 35%, rgb(var(--color-orchid) / 0.45), transparent 70%),
-      linear-gradient(180deg, var(--color-dusk) 0%, var(--color-dusk-2) 55%, var(--color-night) 100%);
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    background: linear-gradient(180deg, var(--color-bg-deep) 0%, var(--color-bg) 100%);
   }
 
   .hero__grid {
@@ -71,7 +77,16 @@ import { stats, site } from '../../data/content';
 
   .hero__media {
     grid-area: media;
+    position: relative;
+    isolation: isolate;
     margin-block: var(--space-1);
+  }
+
+  /* Віяло карт визирає з-за фото */
+  .hero__media :global(.hero__fan) {
+    --fan-w: 38%;
+    top: -9%;
+    right: -4%;
   }
 
   .hero__media :global(img) {
@@ -132,9 +147,6 @@ import { stats, site } from '../../data/content';
   @media (min-width: 64em) {
     .hero {
       padding-top: calc(var(--header-h) + var(--space-16));
-      background:
-        radial-gradient(ellipse 55% 50% at 72% 55%, rgb(var(--color-orchid) / 0.45), transparent 70%),
-        linear-gradient(180deg, var(--color-dusk) 0%, var(--color-dusk-2) 55%, var(--color-night) 100%);
     }
 
     .hero__grid {
@@ -151,6 +163,14 @@ import { stats, site } from '../../data/content';
 
     .hero__media {
       margin: 0;
+    }
+
+    /* Десктоп: віяло виходить з-за правого краю фото, нижче шапки */
+    .hero__media :global(.hero__fan) {
+      --fan-w: 30%;
+      top: 30%;
+      right: -7%;
+      --fan-spread: 9deg;
     }
 
     .hero__media :global(img) {

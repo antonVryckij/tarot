@@ -25,7 +25,7 @@ const { items, layout = 'row', class: className } = Astro.props;
     display: grid;
     margin: 0;
     padding-top: var(--stack-md);
-    border-top: 1px solid var(--line-gold);
+    border-top: 1px solid var(--line);
   }
 
   .stats--row {
@@ -48,7 +48,7 @@ const { items, layout = 'row', class: className } = Astro.props;
 
   .stats--row .stat:not(:first-child),
   .stats--grid .stat:nth-child(even) {
-    border-left: 1px solid var(--line-gold);
+    border-left: 1px solid var(--line);
   }
 
   .stats--row .stat:first-child,
@@ -70,7 +70,7 @@ const { items, layout = 'row', class: className } = Astro.props;
     font-size: var(--fs-stat);
     font-weight: 600;
     line-height: 1;
-    color: var(--color-gold);
+    color: var(--color-accent);
     white-space: nowrap;
     font-variant-numeric: lining-nums;
   }
