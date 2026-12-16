@@ -9,7 +9,10 @@ const year = new Date().getFullYear();
 ---
 
 <section id="contacts" class="section contacts-section" aria-labelledby="contacts-title">
-  <Glow x="50%" y="70%" size="min(56rem, 160vw)" />
+  <!-- Коло обрізане межами секції: це остання секція, і без обрізки воно додавало порожній скрол під футером -->
+  <div class="contacts__bg" aria-hidden="true">
+    <Glow x="50%" y="78%" size="min(48rem, 150vw)" />
+  </div>
   <CardFan class="contacts__fan contacts__fan--left" />
   <CardFan class="contacts__fan contacts__fan--right" />
   <div class="container contacts">
@@ -35,6 +38,14 @@ const year = new Date().getFullYear();
 <style>
   .contacts-section {
     padding-bottom: var(--space-8);
+  }
+
+  .contacts__bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
   }
 
   .contacts-section :global(.contacts__fan) {
