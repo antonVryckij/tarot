@@ -19,6 +19,8 @@ import { stats, site } from '../../data/content';
 
     <div class="hero__media">
       <CardFan class="hero__fan" />
+      <CardFan class="hero__card hero__card--tl" count={1} />
+      <CardFan class="hero__card hero__card--br" count={1} />
       <Picture
         src={heroImg}
         alt="Лариса Вруцька з колодою Таро"
@@ -82,7 +84,11 @@ import { stats, site } from '../../data/content';
     margin-block: var(--space-1);
   }
 
-  /* Віяло карт визирає з-за фото */
+  /* Мобільний і планшет: віяло карт визирає з-за верхнього краю фото */
+  .hero__media :global(.hero__card) {
+    display: none;
+  }
+
   .hero__media :global(.hero__fan) {
     --fan-w: 38%;
     top: -9%;
@@ -165,12 +171,33 @@ import { stats, site } from '../../data/content';
       margin: 0;
     }
 
-    /* Десктоп: віяло виходить з-за правого краю фото, нижче шапки */
+    /* Десктоп: фото лежить на розсипаній колоді — карти визирають з-під протилежних кутів */
     .hero__media :global(.hero__fan) {
-      --fan-w: 30%;
-      top: 30%;
-      right: -7%;
-      --fan-spread: 9deg;
+      display: none;
+    }
+
+    .hero__media :global(.hero__card) {
+      display: block;
+      --fan-w: 40%;
+    }
+
+    .hero__media :global(.hero__card--tl) {
+      top: -3%;
+      left: -9%;
+      transform: rotate(-13deg);
+    }
+
+    .hero__media :global(.hero__card--br) {
+      bottom: -10%;
+      right: -1%;
+      transform: rotate(11deg);
+    }
+
+    /* Вузький десктоп: фото впритул до поля — тримаємо карту в межах екрана */
+    @media (max-width: 79.99em) {
+      .hero__media :global(.hero__card--br) {
+        right: 6%;
+      }
     }
 
     .hero__media :global(img) {
