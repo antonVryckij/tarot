@@ -3,10 +3,20 @@ import '@fontsource/cormorant-garamond/600.css';
 import '@fontsource/cormorant-garamond/700.css';
 import '@fontsource/cormorant-garamond/600-italic.css';
 import '@fontsource-variable/manrope/wght.css';
+import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 
 import { getImage } from 'astro:assets';
+// Шрифти першого екрана: браузер починає їх тягнути разом з HTML, а не після розбору CSS.
+// Latin теж потрібен: у Fontsource пробіл, тире й цифри лежать у latin-підмножині, а не в cyrillic —
+// без нього пробіли малюються запасним шрифтом, і текст переноситься інакше, ніж після завантаження.
+import manropeCyrillic from '@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2?url';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import cormorantCyrillic600 from '@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-600-normal.woff2?url';
+import cormorantLatin600 from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url';
+
+const preloadFonts = [manropeCyrillic, manropeLatin, cormorantCyrillic600, cormorantLatin600];
 import ogSource from '../assets/img/hero-larysa.jpg';
 import { site, plans } from '../data/content';
 
@@ -53,6 +63,7 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <meta name="theme-color" content="#f6efe3" />
     <meta name="color-scheme" content="light" />
+    {preloadFonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href={`${base}/favicon.svg`} type="image/svg+xml" />
     <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
 
