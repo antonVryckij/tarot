@@ -2,10 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// GitHub Pages: https://antonvryckij.github.io/tarot/
-// Коли з'явиться власний домен — змінити SITE і прибрати BASE (або задати через env).
-const SITE = process.env.SITE_URL ?? 'https://antonvryckij.github.io';
-const BASE = process.env.BASE_PATH ?? '/tarot';
+// Cloudflare Pages: https://tarot-manara.pages.dev
+// Коли з'явиться власний домен — змінити SITE (або задати SITE_URL у налаштуваннях проєкту).
+const SITE = process.env.SITE_URL ?? 'https://tarot-manara.pages.dev';
+const BASE = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({
   site: SITE,
