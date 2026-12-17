@@ -46,8 +46,9 @@
   --line-ghost: rgb(var(--color-text-rgb) / 0.32);   /* обвідка secondary-кнопок */
 
   /* ── Typography ──────────────────────────────────────── */
-  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
-  --font-body: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Fallback-родини — з styles/fonts.css, підігнані під метрики вебшрифтів (без стрибка при заміні) */
+  --font-display: 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Cormorant Garamond Fallback Noto', Georgia, serif;
+  --font-body: 'Manrope Variable', 'Manrope Fallback', 'Manrope Fallback Roboto', system-ui, sans-serif;
 
   /*
    * Type scale. Формат: clamp(mobile, fluid, desktop).
