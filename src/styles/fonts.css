@@ -1,0 +1,83 @@
+/*
+ * Запасні шрифти, підігнані під метрики Cormorant Garamond і Manrope.
+ * Поки вебшрифт вантажиться, текст малюється системним шрифтом із тими ж шириною й висотою рядка,
+ * тому після заміни нічого не зсувається (CLS).
+ * ascent/descent — з Capsize (@capsizecss/core, createFontStack); size-adjust переміряно в браузері
+ * на реальному тексті сторінки (кирилиця): Capsize рахує ширину за частотами англійських літер
+ * і для українського тексту дає запасний шрифт на 1–2 % ширшим — рядки переносились інакше.
+ * Manrope — за вагою 400 (основний текст), Cormorant — за 600 (заголовки).
+ *
+ * font-weight: 100 900 — щоб браузер не синтезував штучний bold для 600/700:
+ * інакше заголовки на мить стають «супержирними».
+ * Кожна пара — окрема родина: якщо локального шрифту немає (local() не знайшовся),
+ * браузер переходить до наступної в стеку.
+ */
+
+/* Cormorant Garamond → Times New Roman (Windows, macOS, iOS; Liberation Serif — метричний клон для Linux) */
+@font-face {
+  font-family: 'Cormorant Garamond Fallback';
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif');
+  font-weight: 100 900;
+  ascent-override: 96.6871%;
+  descent-override: 30.0316%;
+  line-gap-override: 0%;
+  size-adjust: 95.5659%;
+}
+
+/* Cormorant Garamond → Noto Serif (Android) */
+@font-face {
+  font-family: 'Cormorant Garamond Fallback Noto';
+  src: local('Noto Serif Regular'), local('NotoSerif-Regular');
+  font-weight: 100 900;
+  ascent-override: 116.0540%;
+  descent-override: 36.0471%;
+  line-gap-override: 0%;
+  size-adjust: 79.6181%;
+}
+
+/* Manrope → Arial (Windows, macOS, iOS; Liberation Sans — метричний клон для Linux) */
+@font-face {
+  font-family: 'Manrope Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans');
+  font-weight: 100 900;
+  ascent-override: 105.1353%;
+  descent-override: 29.5878%;
+  line-gap-override: 0%;
+  size-adjust: 101.3932%;
+}
+
+/* Manrope → Roboto (Android) */
+@font-face {
+  font-family: 'Manrope Fallback Roboto';
+  src: local('Roboto Regular'), local('Roboto-Regular');
+  font-weight: 100 900;
+  ascent-override: 106.3726%;
+  descent-override: 29.9360%;
+  line-gap-override: 0%;
+  size-adjust: 100.2138%;
+}
+
+/*
+ * Пробіли з кириличних файлів. Fontsource віддає U+0020/U+00A0 latin-підмножині, хоча гліф пробілу
+ * є і в cyrillic-файлі. Якщо cyrillic уже прийшов, а latin ще ні, літери малюються вебшрифтом,
+ * а пробіли — запасним (ширшим: 0.28em проти 0.2em у Manrope), і рядок переноситься → стрибок.
+ * Ці правила оголошені після Fontsource, тож для пробілів браузер бере вже завантажений cyrillic-файл.
+ * Файл той самий, що у Fontsource, — Vite дає йому ту саму хешовану назву, повторного завантаження немає.
+ */
+@font-face {
+  font-family: 'Manrope Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/manrope/files/manrope-cyrillic-wght-normal.woff2') format('woff2-variations');
+  unicode-range: U+0020, U+00A0;
+}
+
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-600-normal.woff2') format('woff2');
+  unicode-range: U+0020, U+00A0;
+}
