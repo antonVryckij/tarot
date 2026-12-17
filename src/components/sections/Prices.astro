@@ -3,7 +3,7 @@ import Glow from '../decor/Glow.astro';
 import Icon from '../ui/Icon.astro';
 import Button from '../ui/Button.astro';
 import SectionHeading from '../ui/SectionHeading.astro';
-import { plans, planCertificate, quiz } from '../../data/content';
+import { plans, planCertificate, planInstallments, quiz } from '../../data/content';
 ---
 
 <section id="prices" class="section prices-section" aria-labelledby="prices-title">
@@ -62,6 +62,7 @@ import { plans, planCertificate, quiz } from '../../data/content';
               <p class="plan__price">
                 {p.price} <span>грн</span>
               </p>
+              <p class="plan__installments">{planInstallments}</p>
               <p class="plan__sub">{p.subtitle}</p>
             </div>
             <div class="plan__rule" />
@@ -293,6 +294,7 @@ import { plans, planCertificate, quiz } from '../../data/content';
     grid-template-columns: 1fr auto;
     grid-template-areas:
       'name price'
+      'installments installments'
       'sub  sub';
     align-items: baseline;
     column-gap: var(--space-3);
@@ -320,6 +322,14 @@ import { plans, planCertificate, quiz } from '../../data/content';
   .plan__price span {
     font-size: 0.6em;
     font-weight: 600;
+  }
+
+  .plan__installments {
+    grid-area: installments;
+    font-size: 0.8125rem;
+    color: var(--color-accent-2);
+    white-space: nowrap;
+    text-align: right;
   }
 
   .plan__sub {
@@ -453,12 +463,18 @@ import { plans, planCertificate, quiz } from '../../data/content';
       grid-template-areas:
         'name'
         'sub'
-        'price';
+        'price'
+        'installments';
       row-gap: var(--space-1);
     }
 
     .plan__price {
       margin-top: var(--space-4);
+    }
+
+    .plan__installments {
+      text-align: left;
+      font-size: 0.875rem;
     }
 
     .plan__sub {

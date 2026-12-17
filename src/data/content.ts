@@ -156,6 +156,8 @@ export const plans: {
   },
 ];
 
+export const planInstallments = 'Можлива оплата частинами';
+
 export const planCertificate = 'про проходження навчання Таро Манара після виконання всіх завдань';
 
 export const quiz = {
