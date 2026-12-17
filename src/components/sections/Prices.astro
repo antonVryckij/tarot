@@ -294,8 +294,8 @@ import { plans, planCertificate, planInstallments, quiz } from '../../data/conte
     grid-template-columns: 1fr auto;
     grid-template-areas:
       'name price'
-      'installments installments'
-      'sub  sub';
+      'sub  sub'
+      'installments installments';
     align-items: baseline;
     column-gap: var(--space-3);
     row-gap: var(--space-1);
@@ -328,8 +328,6 @@ import { plans, planCertificate, planInstallments, quiz } from '../../data/conte
     grid-area: installments;
     font-size: 0.8125rem;
     color: var(--color-accent-2);
-    white-space: nowrap;
-    text-align: right;
   }
 
   .plan__sub {
@@ -473,7 +471,6 @@ import { plans, planCertificate, planInstallments, quiz } from '../../data/conte
     }
 
     .plan__installments {
-      text-align: left;
       font-size: 0.875rem;
     }
 
