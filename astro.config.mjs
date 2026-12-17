@@ -2,9 +2,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Cloudflare Pages: https://tarot-manara.pages.dev
-// Коли з'явиться власний домен — змінити SITE (або задати SITE_URL у налаштуваннях проєкту).
-const SITE = process.env.SITE_URL ?? 'https://tarot-manara.pages.dev';
+// Cloudflare Pages (проєкт tarot-manara) на власному домені https://vrutska.com
+const SITE = process.env.SITE_URL ?? 'https://vrutska.com';
 const BASE = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({

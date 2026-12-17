@@ -1,7 +1,6 @@
 # Таро Манара — лендінг курсу
 
-Лендінг навчального курсу Лариси Вруцької. Розгорнуто на Cloudflare Pages:
-**https://tarot-manara.pages.dev**
+Лендінг навчального курсу Лариси Вруцької. Розгорнуто на Cloudflare Pages: **https://vrutska.com**
 
 Дизайн-джерело: артефакт «Таро Манара — лендінг курсу» (дошки «Десктоп» 1440px і «Мобільна версія» 390px).
 
@@ -26,13 +25,15 @@ npm run preview
 
 Cloudflare Pages (проєкт `tarot-manara`) підключений до репозиторію через Git-інтеграцію:
 
-- push у `main` → production на https://tarot-manara.pages.dev;
+- push у `main` → production на https://vrutska.com;
 - будь-яка інша гілка чи PR → preview-деплой, посилання Cloudflare додає коментарем у PR.
 
 Налаштування збірки: `npm run build`, вихідна папка `dist`. Змінні середовища: `NODE_VERSION=22`, `SITE_URL`, `BASE_PATH=/`
 (дефолти в `astro.config.mjs` збігаються з ними).
 
-Для власного домену: додати його в проєкті Cloudflare (Custom domains) і змінити `SITE_URL`.
+Домен `vrutska.com` зареєстровано в Cloudflare Registrar, DNS у тому ж акаунті (CNAME `@` і `www` → `tarot-manara.pages.dev`).
+`www.vrutska.com` і `tarot-manara.pages.dev` редиректять 301 на `https://vrutska.com` через Bulk Redirects
+(список `vrutska_redirects`). Preview-адреси `*.tarot-manara.pages.dev` редирект не зачіпає.
 
 ## Структура
 
