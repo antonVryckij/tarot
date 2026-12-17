@@ -1,7 +1,7 @@
 # Таро Манара — лендінг курсу
 
-Лендінг навчального курсу Лариси Вруцької. Прототип для тестування — розгортається на GitHub Pages:
-**https://antonvryckij.github.io/tarot/**
+Лендінг навчального курсу Лариси Вруцької. Розгорнуто на Cloudflare Pages:
+**https://tarot-manara.pages.dev**
 
 Дизайн-джерело: артефакт «Таро Манара — лендінг курсу» (дошки «Десктоп» 1440px і «Мобільна версія» 390px).
 
@@ -17,17 +17,22 @@
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321/tarot/
+npm run dev       # http://localhost:4321/
 npm run build     # → dist/
 npm run preview
 ```
 
 ## Деплой
 
-`.github/workflows/deploy.yml` збирає і публікує сайт на кожен push у `main` (або вручну через Actions → Run workflow).
-Один раз треба увімкнути: **Settings → Pages → Source: GitHub Actions**.
+Cloudflare Pages (проєкт `tarot-manara`) підключений до репозиторію через Git-інтеграцію:
 
-Для власного домену: задати `SITE_URL` і `BASE_PATH=/` (див. `astro.config.mjs`).
+- push у `main` → production на https://tarot-manara.pages.dev;
+- будь-яка інша гілка чи PR → preview-деплой, посилання Cloudflare додає коментарем у PR.
+
+Налаштування збірки: `npm run build`, вихідна папка `dist`. Змінні середовища: `NODE_VERSION=22`, `SITE_URL`, `BASE_PATH=/`
+(дефолти в `astro.config.mjs` збігаються з ними).
+
+Для власного домену: додати його в проєкті Cloudflare (Custom domains) і змінити `SITE_URL`.
 
 ## Структура
 
